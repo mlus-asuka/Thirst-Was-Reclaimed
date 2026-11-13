@@ -121,6 +121,12 @@ repositories {
     }
     maven { url = "https://maven.createmod.net" }
     maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven" }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
@@ -154,6 +160,11 @@ dependencies {
     implementation "curse.maven:jade-324717:6291517"
     implementation "curse.maven:appleskin-248787:5586600"
     compileOnly "curse.maven:supernatural-610880:6500773"
+
+    localRuntime "maven.modrinth:sophisticated-core:${sophisticated_core_version}"
+    localRuntime "maven.modrinth:sophisticated-storage:${sophisticated_storage_version}"
+    compileOnly "maven.modrinth:brewin-and-chewin:${brewin_and_chewin_version}"
+    localRuntime "maven.modrinth:brewin-and-chewin:${brewin_and_chewin_version}"
 
 //     compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
 //     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"

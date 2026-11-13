@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Pseudo
-@Mixin(targets = "net.p3pp3rf1y.sophisticatedcore.upgrades.tank.TankUpgradeWrapper$SwapEmptyFluidContainerHandler", remap = false)
+@Mixin(targets = "net.p3pp3rf1y.sophisticatedcore.upgrades.tank.TankContainerHandler$SwapEmptyFluidContainerHandler", remap = false)
 public abstract class MixinSwapEmptyFluidContainerHandler {
     @Shadow private ItemStack container;
     @Shadow private FluidStack contents;
