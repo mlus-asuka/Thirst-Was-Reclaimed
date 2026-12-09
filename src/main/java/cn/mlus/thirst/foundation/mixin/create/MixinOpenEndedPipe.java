@@ -1,66 +1,39 @@
 package cn.mlus.thirst.foundation.mixin.create;
 
-import com.simibubi.create.content.fluids.OpenEndedPipe;
-import com.simibubi.create.foundation.advancement.AdvancementBehaviour;
-import com.simibubi.create.foundation.advancement.AllAdvancements;
-import com.simibubi.create.foundation.fluid.FluidHelper;
 import cn.mlus.thirst.content.purity.WaterPurity;
-import net.minecraft.world.level.block.LiquidBlock;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.simibubi.create.content.fluids.OpenEndedPipe;
+import com.simibubi.create.foundation.fluid.FluidHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(value = OpenEndedPipe.class,remap = false)
+@Mixin(value = OpenEndedPipe.class, remap = false)
 public class MixinOpenEndedPipe
 {
-
-    @Inject(method = "removeFluidFromSpace", at = @At("HEAD"), cancellable = true, remap = false)
-    private void removeFluidFromSpace(boolean simulate, CallbackInfoReturnable<FluidStack> cir)
+    @WrapMethod(method = "removeFluidFromSpace", remap = false)
+    private FluidStack thirst$addPurityToDrainedWater(boolean simulate, Operation<FluidStack> original)
     {
-        if(!WaterPurity.isEnabled())
-            return;
+        if (!WaterPurity.isEnabled())
+            return original.call(simulate);
 
-        OpenEndedPipe pipe = ((OpenEndedPipe)(Object)this);
+        OpenEndedPipe pipe = (OpenEndedPipe) (Object) this;
+        Level world = pipe.getWorld();
+        BlockPos intake = pipe.getOutputPos();
+        if (world == null || !world.isLoaded(intake))
+            return original.call(simulate);
 
-        if(pipe.getWorld() != null && pipe.getWorld().isLoaded(pipe.getOutputPos()))
-        {
-            BlockState state = pipe.getWorld().getBlockState(pipe.getOutputPos());
-            FluidState fluidState = state.getFluidState();
-            boolean waterlog = state.hasProperty(BlockStateProperties.WATERLOGGED);
+        // Execution may remove the intake water or change its level.
+        int purity = WaterPurity.getBlockPurity(world, intake);
+        FluidStack drained = original.call(simulate);
+        if (drained.isEmpty() || !FluidHelper.isWater(drained.getFluid()) || WaterPurity.hasPurity(drained))
+            return drained;
 
-            if ((!fluidState.isEmpty() && fluidState.isSource())&&(waterlog || state.canBeReplaced()))
-            {
-                FluidStack stack = new FluidStack(fluidState.getType(), 1000);
-                if(FluidHelper.isWater(stack.getFluid()))
-                {
-                    WaterPurity.addPurity(stack, WaterPurity.getBlockPurity(pipe.getWorld(), pipe.getOutputPos()));
+        if (purity == WaterPurity.MISSING_COMPONENT_PURITY)
+            return drained;
 
-                    if (simulate)
-                    {
-                        cir.setReturnValue(stack);
-                    }
-                    else
-                    {
-                        AdvancementBehaviour.tryAward(pipe.getWorld(), pipe.getPos(), AllAdvancements.WATER_SUPPLY);
-
-                        if (waterlog)
-                        {
-                            pipe.getWorld().setBlock(pipe.getOutputPos(), state.setValue(BlockStateProperties.WATERLOGGED, false), 3);
-                            pipe.getWorld().scheduleTick(pipe.getOutputPos(), Fluids.WATER, 1);
-                            cir.setReturnValue(stack);
-                        } else {
-                            pipe.getWorld().setBlock(pipe.getOutputPos(), fluidState.createLegacyBlock().setValue(LiquidBlock.LEVEL, 14), 3);
-                            cir.setReturnValue(stack);
-                        }
-                    }
-                }
-            }
-        }
+        return WaterPurity.addPurity(drained.copy(), purity);
     }
 }
