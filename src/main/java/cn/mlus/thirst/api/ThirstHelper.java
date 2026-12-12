@@ -25,8 +25,10 @@ import net.minecraft.world.level.biome.Biome;
 import net.neoforged.fml.ModList;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,26 +36,63 @@ public class ThirstHelper
 {
     private static boolean useColdSweatCaps = false;
     private static final float MODIFIER_HARSHNESS = 0.5f;
-    public static Map<Item, Number[]> VALID_DRINKS = LoadedValue.of(() -> ConfigHelper
-            .getItemsWithValues(ItemSettingsConfig.DRINKS.get()))
-            .get();
-    public static Map<Item, Number[]> VALID_FOODS = LoadedValue.of(() -> ConfigHelper
-            .getItemsWithValues(ItemSettingsConfig.FOODS.get()))
-            .get();
-    public static List<String> ITEMS_BLACKLIST = LoadedValue.<List<String>>of(() -> new ArrayList<>(ItemSettingsConfig.ITEMS_BLACKLIST.get()))
-            .get();
+    public static volatile Map<Item, Number[]> VALID_DRINKS = new ConcurrentHashMap<>(
+            ConfigHelper.getItemsWithValues(ItemSettingsConfig.DRINKS.get()));
+    public static volatile Map<Item, Number[]> VALID_FOODS = new ConcurrentHashMap<>(
+            ConfigHelper.getItemsWithValues(ItemSettingsConfig.FOODS.get()));
+    public static volatile List<String> ITEMS_BLACKLIST = new ArrayList<>(ItemSettingsConfig.ITEMS_BLACKLIST.get());
+    private static final Map<Item, Number[]> keywordValues = new HashMap<>();
 
     public static List<Item> containers = LoadedValue.of(() -> ConfigHelper
                     .getItems(ContainerConfig.CONTAINERS.get()))
             .get();
 
     public static void init(){
+        synchronized (ThirstHelper.class)
+        {
+            VALID_DRINKS = new ConcurrentHashMap<>(ConfigHelper.getItemsWithValues(ItemSettingsConfig.DRINKS.get()));
+            VALID_FOODS = new ConcurrentHashMap<>(ConfigHelper.getItemsWithValues(ItemSettingsConfig.FOODS.get()));
+            ITEMS_BLACKLIST = new ArrayList<>(ItemSettingsConfig.ITEMS_BLACKLIST.get());
+            keywordValues.clear();
+            enableKeywordConfig = KeyWordConfig.ENABLE_KEYWORD_CONFIG.get();
+            keywordBlackList = KeyWordConfig.KEYWORD_BLACKLIST.get();
+            keywordDrink = KeyWordConfig.KEYWORD_DRINK.get();
+            keywordSoup = KeyWordConfig.KEYWORD_SOUP.get();
+            keywordFruit = KeyWordConfig.KEYWORD_FRUIT.get();
+            defaultDrinkHydration = KeyWordConfig.getDrinkHydration();
+            defaultDrinkQuenched = KeyWordConfig.getDrinkQuenchness();
+            defaultSoupHydration = KeyWordConfig.getSoupHydration();
+            defaultSoupQuenched = KeyWordConfig.getSoupQuenchness();
+            defaultFruitHydration = KeyWordConfig.getFruitHydration();
+            defaultFruitQuenched = KeyWordConfig.getFruitQuenchness();
+        }
         ThirstEventFactory.onRegisterThirstValue();
         for (Item item : containers){
             if(item.equals(Items.AIR))
                 continue;
             WaterPurity.addContainer(new ContainerWithPurity(item));
         }
+    }
+
+    public static synchronized boolean applyRemoteItemSetting(Item item, int thirst, int quenched)
+    {
+        if (ITEMS_BLACKLIST.contains(item.toString()))
+            return false;
+
+        Number[] keyword = keywordValues.get(item);
+        Number[] currentDrink = VALID_DRINKS.get(item);
+        Number[] currentFood = VALID_FOODS.get(item);
+        if ((currentDrink != null && currentDrink != keyword) || (currentFood != null && currentFood != keyword))
+            return false;
+
+        // Use the existing food map to sync hydration values without drink-specific nutrition effects.
+        VALID_FOODS.put(item, new Number[]{thirst, quenched});
+        if (keyword != null)
+        {
+            VALID_DRINKS.remove(item, keyword);
+            keywordValues.remove(item);
+        }
+        return true;
     }
 
     public static boolean enableKeywordConfig = KeyWordConfig.ENABLE_KEYWORD_CONFIG.get();
@@ -113,22 +152,18 @@ public class ThirstHelper
 
     public static int getThirst(ItemStack itemStack)
     {
-        Item item = itemStack.getItem();
-        if(VALID_DRINKS.containsKey(item)) {
-            return VALID_DRINKS.get(item)[0].intValue();
-        }
-        else
-            return VALID_FOODS.get(item)[0].intValue();
+        return getItemValues(itemStack.getItem())[0].intValue();
     }
 
     public static int getQuenched(ItemStack itemStack)
     {
-        Item item = itemStack.getItem();
+        return getItemValues(itemStack.getItem())[1].intValue();
+    }
 
-        if(VALID_DRINKS.containsKey(item))
-            return VALID_DRINKS.get(item)[1].intValue();
-        else
-            return VALID_FOODS.get(item)[1].intValue();
+    private static synchronized Number[] getItemValues(Item item)
+    {
+        Number[] drink = VALID_DRINKS.get(item);
+        return drink != null ? drink : VALID_FOODS.get(item);
     }
 
     public static int getPurity(ItemStack item)
@@ -136,7 +171,7 @@ public class ThirstHelper
         return WaterPurity.getPurity(item);
     }
 
-    public static void applySyncedItemSettings(
+    public static synchronized void applySyncedItemSettings(
             Map<Item, Number[]> drinks,
             Map<Item, Number[]> foods,
             List<String> blacklist,
@@ -155,6 +190,7 @@ public class ThirstHelper
     {
         VALID_DRINKS = drinks;
         VALID_FOODS = foods;
+        keywordValues.clear();
         ITEMS_BLACKLIST = new ArrayList<>(blacklist);
         enableKeywordConfig = keywordEnabled;
         keywordBlackList = syncedKeywordBlacklist;
@@ -260,8 +296,14 @@ public class ThirstHelper
      * @return if the item contains water
      */
 
-    private static boolean checkKeywords(ItemStack itemStack)
+    private static synchronized boolean checkKeywords(ItemStack itemStack)
     {
+        if (ITEMS_BLACKLIST.contains(itemStack.getItem().toString()))
+            return false;
+
+        if (isDrink(itemStack) || isFood(itemStack))
+            return true;
+
         if(!enableKeywordConfig)
             return false;
 
@@ -282,10 +324,7 @@ public class ThirstHelper
         boolean hasWater=matcher.find();
         if(hasWater)
         {
-            VALID_DRINKS.put(itemStack.getItem(), new Number[]{
-                    defaultDrinkHydration,
-                    defaultDrinkQuenched
-            });
+            putKeywordValue(itemStack.getItem(), VALID_DRINKS, defaultDrinkHydration, defaultDrinkQuenched);
             return true;
         }
 
@@ -296,10 +335,7 @@ public class ThirstHelper
         hasWater=matcher.find();
         if(hasWater)
         {
-            VALID_FOODS.put(itemStack.getItem(), new Number[]{
-                    defaultSoupHydration,
-                    defaultSoupQuenched
-            });
+            putKeywordValue(itemStack.getItem(), VALID_FOODS, defaultSoupHydration, defaultSoupQuenched);
             return true;
         }
 
@@ -309,11 +345,15 @@ public class ThirstHelper
 
         hasWater = matcher.find();
         if(hasWater)
-            VALID_FOODS.put(itemStack.getItem(), new Number[]{
-                    defaultFruitHydration,
-                    defaultFruitQuenched
-            });
+            putKeywordValue(itemStack.getItem(), VALID_FOODS, defaultFruitHydration, defaultFruitQuenched);
 
         return hasWater;
+    }
+
+    private static void putKeywordValue(Item item, Map<Item, Number[]> settings, int thirst, int quenched)
+    {
+        Number[] values = {thirst, quenched};
+        settings.put(item, values);
+        keywordValues.put(item, values);
     }
 }

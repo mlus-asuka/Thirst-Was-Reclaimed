@@ -1,0 +1,19 @@
+{
+  "baked_cod_stew_cup": [2, 3],
+  "bat_soup": [4, 5],
+  "bat_soup_cup": [2, 3],
+  "beef_stew_cup": [2, 3],
+  "beetroot_soup_cup": [2, 1],
+  "cave_carrot": [1, 2],
+  "cave_soup": [4, 5],
+  "cave_soup_cup": [4, 5],
+  "chicken_soup_cup": [2, 3],
+  "fish_stew_cup": [2, 3],
+  "insect_stew": [2, 3],
+  "insect_stew_cup": [1, 2],
+  "mushroom_stew_cup": [1, 2],
+  "noodle_soup_cup": [2, 3],
+  "pumpkin_soup_cup": [2, 3],
+  "rabbit_stew_cup": [1, 2],
+  "vegetable_soup_cup": [2, 3]
+}

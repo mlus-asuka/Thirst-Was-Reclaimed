@@ -1,0 +1,13 @@
+{
+  "blueberry": [1, 2],
+  "cranberry": [1, 2],
+  "fig": [1, 2],
+  "hawberry": [1, 2],
+  "lemon": [4, 6],
+  "lemon_slice": [1, 2],
+  "mango_milkshake": [3, 5],
+  "mango_salad": [4, 6],
+  "mangosteen": [1, 1],
+  "orange_slice": [1, 1],
+  "persimmon": [1, 1]
+}

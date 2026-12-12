@@ -1,0 +1,23 @@
+{
+  "applejuiceitem": [8, 13],
+  "applesauceitem": [2, 3],
+  "applesmoothieitem": [8, 6],
+  "carrotsoupitem": [4, 5],
+  "cookiesandmilkitem": [6, 5],
+  "creamitem": [6, 4],
+  "freshmilkitem": [4, 6],
+  "freshwateritem": [4, 6],
+  "fruitpunchitem": [8, 13],
+  "glowberryjuiceitem": [8, 13],
+  "glowberrysmoothieitem": [8, 6],
+  "hotchocolateitem": [10, 12],
+  "melonjuiceitem": [8, 13],
+  "melonsmoothieitem": [8, 6],
+  "p8juiceitem": [8, 13],
+  "potatosoupitem": [4, 5],
+  "pumpkinsoupitem": [4, 5],
+  "stewitem": [4, 5],
+  "stockitem": [4, 5],
+  "sweetberryjuiceitem": [8, 13],
+  "sweetberrysmoothieitem": [8, 6]
+}

@@ -1,0 +1,20 @@
+{
+  "chorus_flower_soup": [4, 6],
+  "chorus_flower_tea": [8, 12],
+  "chorus_pasta": [3, 5],
+  "dark_dragon_egg_stew": [6, 8],
+  "dragon_breath_chorus_soup": [6, 8],
+  "dragon_breath_mixed_stew": [5, 7],
+  "dragon_egg_custard": [4, 5],
+  "dragon_egg_ice_cream": [3, 5],
+  "dragon_egg_liquid": [2, 3],
+  "dream_berry": [2, 3],
+  "end_salad": [4, 5],
+  "ender_dragon_tea": [10, 14],
+  "ender_mint_tea": [8, 12],
+  "mint_noodle_soup": [5, 7],
+  "shulker_ice_cream": [3, 5],
+  "shulker_shell_stew": [4, 6],
+  "void_conch_noodle_soup": [5, 7],
+  "void_tea": [10, 14]
+}

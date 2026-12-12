@@ -21,6 +21,7 @@ public class ItemSettingsConfig
     public static final ModConfigSpec.ConfigValue<List<? extends List<?>>> DRINKS;
     public static final ModConfigSpec.ConfigValue<List<? extends List<?>>> FOODS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> ITEMS_BLACKLIST;
+    public static final ModConfigSpec.BooleanValue ENABLE_REMOTE_ITEM_SETTINGS;
 
     static
     {
@@ -48,6 +49,14 @@ public class ItemSettingsConfig
                 .defineList("itemsBlacklist", defaultBlacklist(), it -> it instanceof String);
 
 
+
+        BUILDER.pop();
+
+        BUILDER.push("Remote");
+        ENABLE_REMOTE_ITEM_SETTINGS = BUILDER
+                .comment("Check GitHub for item settings for installed mods after the server starts")
+                .define("enableRemoteItemSettings", true);
+        BUILDER.pop();
 
         SPEC = BUILDER.build();
     }

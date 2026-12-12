@@ -1,0 +1,16 @@
+{
+  "big_plate_chicken_noodles": [4, 6],
+  "century_egg_congee": [5, 7],
+  "hk_milk_tea": [10, 14],
+  "lapsang": [8, 12],
+  "maocai": [5, 7],
+  "pumpkin_porridge": [4, 6],
+  "sauerkraut_beef_noodles": [5, 7],
+  "seaweed_egg_drop_soup": [6, 8],
+  "tomato_egg_drop_soup": [6, 8],
+  "tomato_egg_noodles": [4, 6],
+  "wonton_noodles": [5, 7],
+  "yangrou_paomo": [6, 8],
+  "yellow_croaker_soup": [5, 7],
+  "yellow_croaker_tofu_soup": [5, 7]
+}

@@ -5,6 +5,7 @@ import cn.mlus.thirst.content.purity.WaterPurity;
 import cn.mlus.thirst.foundation.common.capability.ModAttachment;
 import cn.mlus.thirst.foundation.common.item.DrinkableItem;
 import cn.mlus.thirst.foundation.config.CommonConfig;
+import cn.mlus.thirst.foundation.config.RemoteItemSettings;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -72,6 +73,7 @@ public class PlayerThirstManager {
     @SubscribeEvent
     public static void initDrinks(ServerStartedEvent event){
         ThirstHelper.init();
+        RemoteItemSettings.loadAfterStart(event.getServer());
     }
 }
 

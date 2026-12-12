@@ -141,25 +141,28 @@ public record ItemSettingsSyncMessage(
 
     public static void clientHandle(final ItemSettingsSyncMessage message, final IPayloadContext context)
     {
+        boolean integrated = context.connection().isMemoryConnection();
         context.enqueueWork(() ->
         {
             List<Item> syncedContainers = toItems(message.containers);
-            ThirstHelper.applySyncedItemSettings(
-                    toMap(message.drinks),
-                    toMap(message.foods),
-                    message.blacklist,
-                    message.keywordEnabled,
-                    message.keywordBlacklist,
-                    message.keywordDrink,
-                    message.keywordSoup,
-                    message.keywordFruit,
-                    message.defaultDrinkHydration,
-                    message.defaultDrinkQuenched,
-                    message.defaultSoupHydration,
-                    message.defaultSoupQuenched,
-                    message.defaultFruitHydration,
-                    message.defaultFruitQuenched
-            );
+            // The integrated server and its local client share the authoritative item maps.
+            if (!integrated)
+                ThirstHelper.applySyncedItemSettings(
+                        toMap(message.drinks),
+                        toMap(message.foods),
+                        message.blacklist,
+                        message.keywordEnabled,
+                        message.keywordBlacklist,
+                        message.keywordDrink,
+                        message.keywordSoup,
+                        message.keywordFruit,
+                        message.defaultDrinkHydration,
+                        message.defaultDrinkQuenched,
+                        message.defaultSoupHydration,
+                        message.defaultSoupQuenched,
+                        message.defaultFruitHydration,
+                        message.defaultFruitQuenched
+                );
             ThirstHelper.applySyncedContainers(syncedContainers);
             ThirstHelper.applySyncedSettingsHash(message.contentHash());
             WaterPurity.applySyncedEnabled(message.purityEnabled);

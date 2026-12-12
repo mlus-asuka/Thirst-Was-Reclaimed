@@ -1,0 +1,17 @@
+{
+  "beer": [10, 14],
+  "bloody_mary": [12, 22],
+  "dread_nog": [12, 22],
+  "egg_grog": [10, 14],
+  "glittering_grenadine": [10, 14],
+  "kombucha": [14, 22],
+  "mead": [10, 14],
+  "pale_jane": [12, 22],
+  "red_rum": [14, 22],
+  "rice_wine": [10, 14],
+  "saccharine_rum": [12, 22],
+  "salty_folly": [12, 22],
+  "steel_toe_stout": [14, 22],
+  "strongroot_ale": [12, 22],
+  "vodka": [10, 14]
+}

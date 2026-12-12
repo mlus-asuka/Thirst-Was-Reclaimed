@@ -1,0 +1,49 @@
+name: Update item settings index
+
+on:
+  push:
+    paths:
+      - 'item-settings/*.json'
+      - 'item-settings/update-index.py'
+      - '.github/workflows/update-item-settings-index.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-index:
+    if: github.ref_name == github.event.repository.default_branch && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: item-settings-index
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Regenerate and publish the SHA-256 index
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "refs/heads/$DEFAULT_BRANCH"
+            git reset --hard FETCH_HEAD
+            python3 item-settings/update-index.py
+            git add -- item-settings/index-v2.json
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+
+            git commit -m 'Update item settings index'
+            if git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"; then
+              exit 0
+            fi
+          done
+
+          echo 'Could not publish the item settings index.' >&2
+          exit 1
