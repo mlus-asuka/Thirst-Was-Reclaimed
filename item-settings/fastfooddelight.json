@@ -1,0 +1,11 @@
+{
+  "chocolate_ice_cream": [3, 5],
+  "cola_soda": [4, 6],
+  "creaming_soda": [4, 6],
+  "fruit_ice_cream": [3, 5],
+  "ice_cream": [3, 5],
+  "iced_tea": [4, 6],
+  "lemon_soda": [4, 6],
+  "orange_soda": [4, 6],
+  "sweet_berry_ice_cream": [3, 5]
+}

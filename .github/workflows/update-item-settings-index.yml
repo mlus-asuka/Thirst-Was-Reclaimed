@@ -1,4 +1,4 @@
-name: Update item settings index
+name: Publish item settings
 
 on:
   push:
@@ -47,3 +47,43 @@ jobs:
 
           echo 'Could not publish the item settings index.' >&2
           exit 1
+
+      - name: Sync the Gitee mirror
+        timeout-minutes: 3
+        env:
+          GITEE_USERNAME: ${{ vars.GITEE_USERNAME || 'mlus' }}
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          if [ -z "$GITEE_TOKEN" ]; then
+            echo '::notice::Gitee sync skipped because GITEE_TOKEN is unset.'
+            exit 0
+          fi
+
+          temporary="$(mktemp -d)"
+          trap 'rm -rf -- "$temporary"' EXIT
+          mirror="$temporary/mirror"
+          git clone --quiet --depth=1 --single-branch --branch master \
+            https://gitee.com/mlus/ThirstWasReclaimed.git "$mirror"
+          git -C "$mirror" rm -q --ignore-unmatch -- ':(glob)item-settings/*.json'
+          mkdir -p "$mirror/item-settings"
+          cp -- item-settings/*.json "$mirror/item-settings/"
+          git -C "$mirror" add -- item-settings
+          if git -C "$mirror" diff --cached --quiet; then
+            exit 0
+          fi
+
+          git -C "$mirror" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Sync remote item settings'
+
+          cat > "$temporary/askpass" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            Username*) printf '%s\n' "$GITEE_USERNAME" ;;
+            Password*) printf '%s\n' "$GITEE_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod 700 "$temporary/askpass"
+          GIT_ASKPASS="$temporary/askpass" git -C "$mirror" push origin HEAD:refs/heads/master

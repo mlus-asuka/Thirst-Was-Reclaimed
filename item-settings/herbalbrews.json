@@ -1,0 +1,16 @@
+{
+  "armor_flask": [4, 6],
+  "armor_flask_big": [7, 9],
+  "black_tea": [4, 6],
+  "coffee": [4, 6],
+  "damage_flask": [4, 6],
+  "damage_flask_big": [7, 9],
+  "feral_flask_big": [4, 6],
+  "green_tea": [4, 6],
+  "hibiscus_tea": [4, 6],
+  "lavender_tea": [4, 6],
+  "milk_coffee": [4, 6],
+  "oolong_tea": [4, 6],
+  "rooibos_tea": [4, 6],
+  "yerba_mate_tea": [4, 6]
+}

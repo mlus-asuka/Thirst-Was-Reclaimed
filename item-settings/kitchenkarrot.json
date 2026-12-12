@@ -1,0 +1,18 @@
+{
+  "acorn_wine": [1, 2],
+  "birch_sap": [1, 2],
+  "cocktail": [1, 2],
+  "coral_coke": [3, 4],
+  "dandelion_coke": [3, 4],
+  "dragon_breath_coke": [3, 4],
+  "glow_berry_lager": [3, 4],
+  "iced_melon_lager": [3, 4],
+  "kelp_soda": [3, 4],
+  "light_soda": [3, 4],
+  "mead": [1, 2],
+  "rum": [1, 2],
+  "soothing_tea": [2, 3],
+  "sweet_berry_milk": [3, 4],
+  "twisting_soda": [3, 4],
+  "vodka": [1, 2]
+}

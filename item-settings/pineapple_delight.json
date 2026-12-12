@@ -1,6 +1,9 @@
 {
   "pineapple": [2, 3],
+  "pineapple_fried_rice": [2, 1],
+  "pineapple_ice_cream": [2, 2],
   "pineapple_juice": [8, 13],
+  "pineapple_milk_shake": [5, 6],
   "pineapple_milkshake": [8, 8],
   "pineapple_side": [1, 2]
 }

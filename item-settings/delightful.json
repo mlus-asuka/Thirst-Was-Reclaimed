@@ -1,0 +1,19 @@
+{
+  "berry_matcha_latte": [6, 8],
+  "cactus_flesh": [2, 4],
+  "cactus_steak": [2, 4],
+  "cantaloupe_popsicle": [7, 9],
+  "cantaloupe_slice": [4, 5],
+  "ender_nectar": [6, 8],
+  "field_salad": [4, 6],
+  "green_tea_leaf": [1, 1],
+  "matcha_ice_cream": [2, 2],
+  "matcha_latte": [6, 8],
+  "matcha_milkshake": [6, 6],
+  "salmonberries": [1, 2],
+  "salmonberry_ice_cream": [2, 2],
+  "salmonberry_milkshake": [6, 6],
+  "sinigang": [6, 6],
+  "stuffed_cantaloupe": [12, 14],
+  "stuffed_cantaloupe_block": [12, 14]
+}

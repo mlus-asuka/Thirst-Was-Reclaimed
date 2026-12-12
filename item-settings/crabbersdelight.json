@@ -1,6 +1,9 @@
 {
   "bisque": [4, 5],
+  "clam_bake": [8, 8],
   "clam_chowder": [4, 5],
   "kelp_shake": [8, 8],
-  "seafood_gumbo": [4, 5]
+  "seafood_gumbo": [4, 5],
+  "stuffed_nautilus_shell": [6, 6],
+  "surf_and_turf": [6, 6]
 }

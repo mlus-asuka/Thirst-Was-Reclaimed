@@ -1,0 +1,11 @@
+{
+  "cherry": [1, 1],
+  "cherry_ice_cream": [2, 2],
+  "cherry_jam_sandwich": [3, 3],
+  "cherry_wine": [6, 6],
+  "pine_needle_wine": [6, 6],
+  "pinenut_gruel": [4, 6],
+  "rosehip": [1, 1],
+  "rosehip_jam_sandwich": [3, 3],
+  "rosehip_tea": [6, 6]
+}

@@ -1,0 +1,11 @@
+{
+  "beer_barley": [6, 8],
+  "beer_haley": [6, 8],
+  "beer_hops": [6, 8],
+  "beer_wheat": [6, 8],
+  "whiskey_carrasconlabel": [6, 6],
+  "whiskey_cristelwalker": [6, 6],
+  "whiskey_jojannik": [6, 6],
+  "whiskey_lilitusinglemalt": [6, 6],
+  "whiskey_maggoallan": [6, 6]
+}

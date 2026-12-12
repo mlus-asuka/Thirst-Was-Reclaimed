@@ -1,0 +1,20 @@
+{
+  "carrot_soup": [4, 6],
+  "chicken_salad": [6, 6],
+  "chicken_sandwich_with_egg_and_tomato": [2, 4],
+  "chocolate_popsicle": [1, 2],
+  "cooked_diced_potatoes_with_beef": [4, 4],
+  "cooked_diced_potatoes_with_chicken_cuts": [4, 4],
+  "cooked_diced_potatoes_with_porkchop": [4, 4],
+  "cooked_rice_with_milk_cream_and_beef": [4, 4],
+  "loaded_hamburger": [4, 6],
+  "mashed_potatoes": [4, 4],
+  "pasta_with_milk_cream_and_ham": [6, 6],
+  "porkchop_sandwich": [4, 6],
+  "potato_salad": [2, 2],
+  "steak_sandwich": [1, 1],
+  "toast_with_glow_berries": [1, 2],
+  "toast_with_honey": [2, 2],
+  "toast_with_sweet_berries": [2, 2],
+  "tomato_sandwich": [2, 4]
+}

@@ -1,0 +1,16 @@
+{
+  "bouddha_s_hand": [2, 4],
+  "bouddha_s_hand_juice": [6, 8],
+  "jaboticaba": [2, 4],
+  "jaboticaba_juice_bottle": [2, 3],
+  "jaboticaba_juice_fire_resistance": [2, 3],
+  "jaboticaba_juice_night_vision": [2, 3],
+  "jaboticaba_juice_saturation": [2, 3],
+  "jaboticaba_juice_wither_cure": [2, 3],
+  "kiwano": [2, 4],
+  "kiwano_juice": [6, 8],
+  "pitaya": [2, 4],
+  "pitaya_juice": [6, 8],
+  "ramboutan": [2, 4],
+  "rambutan_juice": [6, 8]
+}

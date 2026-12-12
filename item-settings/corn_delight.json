@@ -1,4 +1,11 @@
 {
+  "boiled_corn": [4, 4],
+  "corn": [4, 4],
+  "corn_seeds": [4, 4],
   "corn_soup": [4, 5],
-  "creamy_corn_drink": [8, 8]
+  "cornbread_stuffing": [4, 4],
+  "creamed_corn": [4, 4],
+  "creamy_corn_drink": [8, 8],
+  "grilled_corn": [2, 3],
+  "taco": [2, 3]
 }

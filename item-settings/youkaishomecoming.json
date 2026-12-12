@@ -3,6 +3,7 @@
   "americano": [12, 13],
   "big_popsicle": [3, 6],
   "black_tea": [10, 14],
+  "blood_bottle": [1, 1],
   "cappuccino": [12, 13],
   "con_panna": [12, 13],
   "cornflower_tea": [16, 16],
@@ -12,6 +13,8 @@
   "green_water": [16, 16],
   "latte": [12, 13],
   "macchiato": [12, 13],
+  "milk": [3, 4],
+  "milk_foam": [3, 4],
   "milk_popsicle": [2, 5],
   "mio": [10, 14],
   "miso_soup": [5, 7],
@@ -25,7 +28,9 @@
   "sakura_honey_tea": [16, 16],
   "scarlet_mist": [16, 16],
   "scarlet_tea": [16, 16],
+  "soy_sauce": [3, 4],
   "tea_mocha": [16, 16],
+  "water": [3, 4],
   "white_tea": [10, 14],
   "wind_priestesses": [16, 16]
 }

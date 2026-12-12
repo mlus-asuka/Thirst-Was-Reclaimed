@@ -1,0 +1,21 @@
+{
+  "black_tea": [6, 8],
+  "honeydew_bubble_tea": [8, 10],
+  "honeydew_milk_tea": [8, 8],
+  "honeydew_slice": [4, 5],
+  "jasmine_bubble_tea": [8, 10],
+  "jasmine_green_tea": [6, 8],
+  "jasmine_milk_tea": [8, 8],
+  "lychee": [1, 1],
+  "lychee_bubble_tea": [8, 10],
+  "lychee_milk_tea": [8, 8],
+  "mango": [3, 4],
+  "mango_bubble_tea": [8, 10],
+  "mango_milk_tea": [8, 8],
+  "matcha_bubble_tea": [8, 10],
+  "matcha_green_tea": [6, 8],
+  "matcha_milk_tea": [8, 8],
+  "taro_bubble_tea": [8, 10],
+  "taro_milk_tea": [8, 8],
+  "thai_milk_tea": [8, 8]
+}

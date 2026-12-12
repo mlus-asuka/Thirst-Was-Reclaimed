@@ -1,0 +1,21 @@
+{
+  "chocolate_icecream": [2, 2],
+  "chocolate_milkshake": [4, 4],
+  "cocoa_cocktail": [2, 4],
+  "coconut_cocktail": [2, 4],
+  "coconut_icecream": [2, 2],
+  "coconut_milkshake": [4, 4],
+  "coconut_open": [2, 4],
+  "honey_cocktail": [2, 4],
+  "icecream_cactus": [2, 2],
+  "icecream_chocolate": [2, 2],
+  "icecream_coconut": [2, 2],
+  "icecream_melon": [2, 2],
+  "icecream_sweetberries": [2, 2],
+  "melon_cocktail": [2, 4],
+  "pumpkin_cocktail": [2, 4],
+  "refreshing_drink": [4, 6],
+  "sweetberries_cocktail": [2, 4],
+  "sweetberry_icecream": [2, 2],
+  "sweetberry_milkshake": [4, 4]
+}
