@@ -74,7 +74,7 @@ public class Thirst
         WaterPurity.init();
         ThirstModPacketHandler.init();
 
-        if(ModList.get().isLoaded("coldsweat"))
+        if(ModList.get().isLoaded("cold_sweat"))
             ThirstHelper.shouldUseColdSweatCaps(true);
 
         if(ModList.get().isLoaded("tombstone"))
