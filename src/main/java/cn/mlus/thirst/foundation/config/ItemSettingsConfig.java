@@ -2,13 +2,12 @@ package cn.mlus.thirst.foundation.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLPaths;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -20,6 +19,7 @@ public class ItemSettingsConfig
     public static final ForgeConfigSpec.ConfigValue<List<? extends List<?>>> DRINKS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends List<?>>> FOODS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>> ITEMS_BLACKLIST;
+    public static final ForgeConfigSpec.BooleanValue ENABLE_REMOTE_ITEM_SETTINGS;
 
 
     static
@@ -167,6 +167,12 @@ public class ItemSettingsConfig
                         it -> it instanceof String);
 
 
+
+        BUILDER.push("Remote");
+        ENABLE_REMOTE_ITEM_SETTINGS = BUILDER
+                .comment("Check GitHub for item settings for installed mods after the server starts")
+                .define("enableRemoteItemSettings", true);
+        BUILDER.pop();
 
         SPEC = BUILDER.build();
     }

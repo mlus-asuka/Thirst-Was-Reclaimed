@@ -3,10 +3,8 @@ package cn.mlus.thirst.foundation.network.message;
 import cn.mlus.thirst.api.ThirstHelper;
 import cn.mlus.thirst.content.purity.WaterPurity;
 import cn.mlus.thirst.foundation.config.CommonConfig;
-import cn.mlus.thirst.foundation.config.ContainerConfig;
 import cn.mlus.thirst.foundation.config.ItemSettingsConfig;
 import cn.mlus.thirst.foundation.config.KeyWordConfig;
-import cn.mlus.thirst.foundation.util.ConfigHelper;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -144,25 +142,28 @@ public class ItemSettingsSyncMessage
 
         if (context.getDirection().getReceptionSide().isClient())
         {
+            boolean integrated = context.getNetworkManager().isMemoryConnection();
             context.enqueueWork(() ->
             {
                 List<Item> syncedContainers = toItems(message.containers);
-                ThirstHelper.applySyncedItemSettings(
-                        toMap(message.drinks),
-                        toMap(message.foods),
-                        message.blacklist,
-                        message.keywordEnabled,
-                        message.keywordBlacklist,
-                        message.keywordDrink,
-                        message.keywordSoup,
-                        message.keywordFruit,
-                        message.defaultDrinkHydration,
-                        message.defaultDrinkQuenched,
-                        message.defaultSoupHydration,
-                        message.defaultSoupQuenched,
-                        message.defaultFruitHydration,
-                        message.defaultFruitQuenched
-                );
+                // The integrated server and its local client share the authoritative item maps.
+                if (!integrated)
+                    ThirstHelper.applySyncedItemSettings(
+                            toMap(message.drinks),
+                            toMap(message.foods),
+                            message.blacklist,
+                            message.keywordEnabled,
+                            message.keywordBlacklist,
+                            message.keywordDrink,
+                            message.keywordSoup,
+                            message.keywordFruit,
+                            message.defaultDrinkHydration,
+                            message.defaultDrinkQuenched,
+                            message.defaultSoupHydration,
+                            message.defaultSoupQuenched,
+                            message.defaultFruitHydration,
+                            message.defaultFruitQuenched
+                    );
                 ThirstHelper.applySyncedContainers(syncedContainers);
                 ThirstHelper.applySyncedSettingsHash(message.contentHash());
                 WaterPurity.applySyncedEnabled(message.purityEnabled);

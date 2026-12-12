@@ -6,6 +6,7 @@ import cn.mlus.thirst.foundation.common.capability.IThirst;
 import cn.mlus.thirst.foundation.common.capability.ModCapabilities;
 import cn.mlus.thirst.foundation.common.item.DrinkableItem;
 import cn.mlus.thirst.foundation.config.CommonConfig;
+import cn.mlus.thirst.foundation.config.RemoteItemSettings;
 import cn.mlus.thirst.foundation.network.ThirstModPacketHandler;
 import cn.mlus.thirst.foundation.network.message.ItemSettingsHashMessage;
 import cn.mlus.thirst.foundation.network.message.ItemSettingsSyncMessage;
@@ -26,6 +27,7 @@ import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
@@ -154,6 +156,13 @@ public class PlayerThirstManager
     @SubscribeEvent
     public static void initDrinks(ServerStartedEvent event){
         ThirstHelper.init();
+        RemoteItemSettings.loadAfterStart(event.getServer());
+    }
+
+    @SubscribeEvent
+    public static void restoreRemoteDrinkNutrition(ServerStoppedEvent event)
+    {
+        ThirstHelper.restoreRemoteDrinkNutrition();
     }
 
     @SubscribeEvent
