@@ -15,7 +15,6 @@ import com.momosoftworks.coldsweat.api.util.Temperature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -49,7 +48,6 @@ public class ThirstHelper
 
     private static String syncedSettingsHash = "";
     private static final Map<Item, Number[]> keywordValues = new HashMap<>();
-    private static final Map<FoodProperties, Integer> remoteDrinkNutrition = new HashMap<>();
 
     public static void init(){
         synchronized (ThirstHelper.class)
@@ -80,7 +78,7 @@ public class ThirstHelper
         VALID_DRINKS.keySet().forEach(ThirstHelper::applyDrinkNutrition);
     }
 
-    public static synchronized boolean applyRemoteItemSetting(Item item, boolean drink, int thirst, int quenched)
+    public static synchronized boolean applyRemoteItemSetting(Item item, int thirst, int quenched)
     {
         if (ITEMS_BLACKLIST.contains(item.toString()))
             return false;
@@ -91,30 +89,14 @@ public class ThirstHelper
         if ((currentDrink != null && currentDrink != keyword) || (currentFood != null && currentFood != keyword))
             return false;
 
-        Map<Item, Number[]> target = drink ? VALID_DRINKS : VALID_FOODS;
-        Map<Item, Number[]> other = drink ? VALID_FOODS : VALID_DRINKS;
-        target.put(item, new Number[]{thirst, quenched});
+        // Use the existing food map to sync hydration values without drink-specific nutrition effects.
+        VALID_FOODS.put(item, new Number[]{thirst, quenched});
         if (keyword != null)
         {
-            other.remove(item, keyword);
+            VALID_DRINKS.remove(item, keyword);
             keywordValues.remove(item);
         }
-        if (drink && !CommonConfig.ENABLE_DRINKS_NUTRITION.get())
-        {
-            FoodProperties food = item.getFoodProperties();
-            if (food != null)
-            {
-                remoteDrinkNutrition.putIfAbsent(food, food.nutrition);
-                food.nutrition = 0;
-            }
-        }
         return true;
-    }
-
-    public static void restoreRemoteDrinkNutrition()
-    {
-        remoteDrinkNutrition.forEach((food, nutrition) -> food.nutrition = nutrition);
-        remoteDrinkNutrition.clear();
     }
 
     private static void applyDrinkNutrition(Item item)

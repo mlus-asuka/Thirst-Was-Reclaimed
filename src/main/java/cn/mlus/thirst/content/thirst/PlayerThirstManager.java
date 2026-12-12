@@ -27,7 +27,6 @@ import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.common.Mod;
@@ -157,12 +156,6 @@ public class PlayerThirstManager
     public static void initDrinks(ServerStartedEvent event){
         ThirstHelper.init();
         RemoteItemSettings.loadAfterStart(event.getServer());
-    }
-
-    @SubscribeEvent
-    public static void restoreRemoteDrinkNutrition(ServerStoppedEvent event)
-    {
-        ThirstHelper.restoreRemoteDrinkNutrition();
     }
 
     @SubscribeEvent

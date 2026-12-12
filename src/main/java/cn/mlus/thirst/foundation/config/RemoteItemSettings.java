@@ -63,7 +63,7 @@ public final class RemoteItemSettings
         JsonObject index;
         try
         {
-            index = parseObject(download("index-v1.json"));
+            index = parseObject(download("index-v2.json"));
         }
         catch (IOException | JsonParseException | IllegalStateException exception)
         {
@@ -193,18 +193,8 @@ public final class RemoteItemSettings
 
     private static List<Setting> parseSettings(String modId, byte[] data)
     {
-        JsonObject object = parseObject(data);
         List<Setting> settings = new ArrayList<>();
-        readSection(modId, object.get("drinks"), true, settings);
-        readSection(modId, object.get("foods"), false, settings);
-        return settings;
-    }
-
-    private static void readSection(String modId, JsonElement section, boolean drink, List<Setting> settings)
-    {
-        if (section == null)
-            return;
-        section.getAsJsonObject().entrySet().forEach(entry ->
+        for (var entry : parseObject(data).entrySet())
         {
             ResourceLocation id = ResourceLocation.tryParse(modId + ":" + entry.getKey());
             if (id == null || id.getPath().isEmpty())
@@ -212,8 +202,9 @@ public final class RemoteItemSettings
             JsonArray values = entry.getValue().getAsJsonArray();
             if (values.size() != 2)
                 throw new JsonParseException("Expected two values for " + id);
-            settings.add(new Setting(id, drink, readInt(values.get(0)), readInt(values.get(1))));
-        });
+            settings.add(new Setting(id, readInt(values.get(0)), readInt(values.get(1))));
+        }
+        return settings;
     }
 
     private static int readInt(JsonElement element)
@@ -234,7 +225,7 @@ public final class RemoteItemSettings
         {
             Item item = ForgeRegistries.ITEMS.getValue(setting.id());
             if (item != null && item != Items.AIR)
-                changed |= ThirstHelper.applyRemoteItemSetting(item, setting.drink(), setting.thirst(), setting.quenched());
+                changed |= ThirstHelper.applyRemoteItemSetting(item, setting.thirst(), setting.quenched());
         }
         if (changed && !server.getPlayerList().getPlayers().isEmpty())
         {
@@ -243,5 +234,5 @@ public final class RemoteItemSettings
         }
     }
 
-    private record Setting(ResourceLocation id, boolean drink, int thirst, int quenched) {}
+    private record Setting(ResourceLocation id, int thirst, int quenched) {}
 }
