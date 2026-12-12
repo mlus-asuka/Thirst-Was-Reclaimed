@@ -35,7 +35,8 @@ import java.util.List;
 public final class RemoteItemSettings
 {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final String SOURCE = "https://raw.githubusercontent.com/mlus-asuka/Thirst-Was-Reclaimed/HEAD/item-settings/";
+    private static final String GITHUB = "https://raw.githubusercontent.com/mlus-asuka/Thirst-Was-Reclaimed/HEAD/item-settings/";
+    private static final String GITEE = "https://gitee.com/mlus/ThirstWasReclaimed/raw/master/item-settings/";
     private static final int MAX_FILE_BYTES = 256 * 1024;
     private static final int TIMEOUT_MS = 4000;
 
@@ -60,29 +61,22 @@ public final class RemoteItemSettings
 
     private static List<Setting> load(MinecraftServer server, List<String> modIds, Path cache)
     {
-        JsonObject index;
-        try
-        {
-            index = parseObject(download("index-v2.json"));
-        }
-        catch (IOException | JsonParseException | IllegalStateException exception)
-        {
-            LOGGER.warn("Could not read remote item settings index: {}", exception.getMessage());
+        RemoteIndex index = loadIndex();
+        if (index == null)
             return List.of();
-        }
 
         List<Setting> settings = new ArrayList<>();
         for (String modId : modIds)
         {
             if (!server.isRunning())
                 break;
-            JsonElement entry = index.get(modId);
+            JsonElement entry = index.hashes().get(modId);
             if (!(entry instanceof JsonPrimitive hash) || !hash.isString()
                     || !hash.getAsString().matches("[0-9a-f]{64}") || !modId.matches("[a-z0-9_]+"))
                 continue;
             try
             {
-                settings.addAll(loadMod(modId, hash.getAsString(), cache));
+                settings.addAll(loadMod(index.source(), modId, hash.getAsString(), cache));
             }
             catch (IOException | JsonParseException | IllegalStateException | IllegalArgumentException | ArithmeticException exception)
             {
@@ -92,7 +86,25 @@ public final class RemoteItemSettings
         return settings;
     }
 
-    private static List<Setting> loadMod(String modId, String expectedHash, Path cache) throws IOException
+    private static RemoteIndex loadIndex()
+    {
+        for (String source : List.of(GITHUB, GITEE))
+        {
+            try
+            {
+                JsonObject hashes = parseObject(download(source, "index-v2.json"));
+                return new RemoteIndex(source, hashes);
+            }
+            catch (IOException | JsonParseException | IllegalStateException exception)
+            {
+                LOGGER.debug("Could not read remote item settings index from {}", source, exception);
+            }
+        }
+        LOGGER.warn("Could not read the remote item settings index from GitHub or Gitee");
+        return null;
+    }
+
+    private static List<Setting> loadMod(String source, String modId, String expectedHash, Path cache) throws IOException
     {
         String fileName = modId + ".json";
         Path cachedFile = cache.resolve(fileName);
@@ -111,10 +123,7 @@ public final class RemoteItemSettings
                 return parseSettings(modId, cached);
         }
 
-        byte[] downloaded = download(fileName);
-        if (!sha256(downloaded).equals(expectedHash))
-            throw new IOException("SHA-256 does not match the index");
-
+        byte[] downloaded = downloadMod(source, fileName, expectedHash);
         List<Setting> settings = parseSettings(modId, downloaded);
         try
         {
@@ -144,15 +153,49 @@ public final class RemoteItemSettings
         return settings;
     }
 
-    private static byte[] download(String fileName) throws IOException
+    private static byte[] downloadMod(String source, String fileName, String expectedHash) throws IOException
     {
-        HttpURLConnection connection = (HttpURLConnection) URI.create(SOURCE + fileName).toURL().openConnection();
+        try
+        {
+            return downloadVerified(source, fileName, expectedHash);
+        }
+        catch (IOException exception)
+        {
+            if (source.equals(GITEE))
+                throw exception;
+            LOGGER.debug("Trying the Gitee mirror for {}", fileName, exception);
+            return downloadVerified(GITEE, fileName, expectedHash);
+        }
+    }
+
+    private static byte[] downloadVerified(String source, String fileName, String expectedHash) throws IOException
+    {
+        byte[] data = download(source, fileName);
+        if (!sha256(data).equals(expectedHash))
+            throw new IOException("SHA-256 does not match the index");
+        return data;
+    }
+
+    private static byte[] download(String source, String fileName) throws IOException
+    {
+        return download(URI.create(source + fileName), source.equals(GITEE));
+    }
+
+    private static byte[] download(URI url, boolean allowGiteeRedirect) throws IOException
+    {
+        HttpURLConnection connection = (HttpURLConnection) url.toURL().openConnection();
         connection.setConnectTimeout(TIMEOUT_MS);
         connection.setReadTimeout(TIMEOUT_MS);
         connection.setInstanceFollowRedirects(false);
         try
         {
             int status = connection.getResponseCode();
+            if (allowGiteeRedirect && (status == 301 || status == 302 || status == 303 || status == 307 || status == 308))
+            {
+                String location = connection.getHeaderField("Location");
+                URI redirect = parseGiteeRedirect(url, location);
+                return download(redirect, false);
+            }
             if (status != HttpURLConnection.HTTP_OK)
                 throw new IOException("HTTP " + status);
             try (InputStream input = connection.getInputStream())
@@ -164,6 +207,26 @@ public final class RemoteItemSettings
         {
             connection.disconnect();
         }
+    }
+
+    private static URI parseGiteeRedirect(URI url, String location) throws IOException
+    {
+        if (location == null)
+            throw new IOException("Missing Gitee raw file redirect");
+        URI redirect;
+        try
+        {
+            redirect = url.resolve(location);
+        }
+        catch (IllegalArgumentException exception)
+        {
+            throw new IOException("Invalid Gitee raw file redirect");
+        }
+        if (!"https".equalsIgnoreCase(redirect.getScheme())
+                || !"raw.giteeusercontent.com".equalsIgnoreCase(redirect.getHost())
+                || redirect.getUserInfo() != null || (redirect.getPort() != -1 && redirect.getPort() != 443))
+            throw new IOException("Unexpected Gitee raw file redirect");
+        return redirect;
     }
 
     private static byte[] readLimited(InputStream input) throws IOException
@@ -233,6 +296,8 @@ public final class RemoteItemSettings
             ThirstModPacketHandler.INSTANCE.send(PacketDistributor.ALL.noArg(), hash);
         }
     }
+
+    private record RemoteIndex(String source, JsonObject hashes) {}
 
     private record Setting(ResourceLocation id, int thirst, int quenched) {}
 }
