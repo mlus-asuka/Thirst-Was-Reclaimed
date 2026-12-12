@@ -1,11 +1,11 @@
 {
   "blisterberry": [1, 2],
-  "bloody_stew": [4, 5],
-  "droopvine_item": [2, 3],
-  "indigo_stew": [4, 5],
-  "inky_stew": [4, 5],
+  "bloody_stew": [2, 3],
+  "droopvine_item": [2, 1],
+  "indigo_stew": [2, 3],
+  "inky_stew": [2, 3],
   "rotten_blisterberry": [1, 2],
   "slop_bowl": [2, 2],
   "underbeans": [1, 0],
-  "veiled_stew": [4, 5]
+  "veiled_stew": [2, 3]
 }

@@ -1,0 +1,16 @@
+{
+  "butadon": [4, 2],
+  "cheese_gyudon": [4, 2],
+  "cheese_gyudon_with_onsen_egg": [4, 2],
+  "green_onion_and_raw_egg_gyudon": [4, 2],
+  "gyudon": [4, 2],
+  "hiyayakko": [2, 1],
+  "kitsune_udon": [3, 4],
+  "miso_ramen": [3, 4],
+  "miso_soup": [2, 4],
+  "mustard_leaf_and_cod_caviar_gyudon": [4, 2],
+  "salt_ramen": [3, 4],
+  "soy_source_ramen": [3, 4],
+  "tofu": [1, 1],
+  "tonkotsu_ramen": [3, 4]
+}

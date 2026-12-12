@@ -1,12 +1,12 @@
 {
-  "beer_mug": [10, 14],
-  "beer_mug_apple_lambic": [12, 22],
+  "beer_mug": [5, 6],
+  "beer_mug_apple_lambic": [5, 6],
   "beer_mug_bight_howl_kvass": [5, 6],
-  "beer_mug_blaze_milk_stout": [10, 14],
-  "beer_mug_blaze_stout": [10, 14],
-  "beer_mug_frothy_pink_eggnog": [10, 14],
-  "beer_mug_haars_icey_pale_lager": [10, 14],
-  "beer_mug_night_howl_kvass": [12, 22],
-  "beer_mug_pumpkin_kvass": [16, 22],
-  "beer_mug_sweet_berry_kriek": [12, 22]
+  "beer_mug_blaze_milk_stout": [5, 6],
+  "beer_mug_blaze_stout": [5, 6],
+  "beer_mug_frothy_pink_eggnog": [5, 6],
+  "beer_mug_haars_icey_pale_lager": [5, 6],
+  "beer_mug_night_howl_kvass": [5, 6],
+  "beer_mug_pumpkin_kvass": [5, 6],
+  "beer_mug_sweet_berry_kriek": [5, 6]
 }

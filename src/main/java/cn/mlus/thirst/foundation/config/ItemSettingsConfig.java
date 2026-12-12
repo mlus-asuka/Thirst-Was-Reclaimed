@@ -27,7 +27,11 @@ public class ItemSettingsConfig
                 .comment("Defines items that will recover thirst when drunk",
                         "Format: [[\"item-id-1\", hydration-amount, quenching-amount], [\"item-id-2\", hydration-amount, quenching-amount], ...etc]");
         DRINKS = BUILDER
-                .defineListAllowEmpty("drinks", List.of(), ItemSettingsConfig::isThirstEntry);
+                .defineListAllowEmpty("drinks", List.of(
+                        List.of("minecraft:milk_bucket", 10, 12),
+                        List.of("minecraft:potion", 6, 8),
+                        List.of("thirst:terracotta_water_bowl", 4, 5)
+                ), ItemSettingsConfig::isThirstEntry);
 
         BUILDER.pop();
 
@@ -35,7 +39,23 @@ public class ItemSettingsConfig
                 .comment("Defines items that will recover thirst when eaten",
                         "Format: [[\"item-id-1\", hydration-amount, quenching-amount], [\"item-id-2\", hydration-amount, quenching-amount], ...etc]");
         FOODS = BUILDER
-                .defineListAllowEmpty("foods", List.of(), ItemSettingsConfig::isThirstEntry);
+                .defineListAllowEmpty("foods", List.of(
+                        List.of("minecraft:apple", 2, 3),
+                        List.of("minecraft:beetroot", 1, 2),
+                        List.of("minecraft:beetroot_soup", 5, 7),
+                        List.of("minecraft:carrot", 1, 2),
+                        List.of("minecraft:chorus_fruit", 2, 3),
+                        List.of("minecraft:enchanted_golden_apple", 2, 3),
+                        List.of("minecraft:glow_berries", 1, 2),
+                        List.of("minecraft:golden_apple", 2, 3),
+                        List.of("minecraft:golden_carrot", 1, 2),
+                        List.of("minecraft:honey_bottle", 3, 3),
+                        List.of("minecraft:melon_slice", 4, 5),
+                        List.of("minecraft:mushroom_stew", 2, 3),
+                        List.of("minecraft:popped_chorus_fruit", 1, 2),
+                        List.of("minecraft:rabbit_stew", 2, 3),
+                        List.of("minecraft:sweet_berries", 1, 2)
+                ), ItemSettingsConfig::isThirstEntry);
 
         BUILDER.pop();
 
